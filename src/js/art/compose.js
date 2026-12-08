@@ -139,7 +139,7 @@ function score(s) {
     const y1 = r.range(0.1, 0.9) * field;
     const x2 = x1 + r.range(0.12, 0.36) * w;
     const y2 = r.range(0.1, 0.9) * field;
-    s.line(x1, y1, Math.min(x2, w - m), y2, 'fine ink', 1);
+    s.line(x1, y1, Math.min(x2, w - m), y2, 'fine ink', 1, true);
     s.dot(x1, y1, 2.2, 'ink');
     s.ring(Math.min(x2, w - m), y2, 3, 'ink');
   }

@@ -39,21 +39,13 @@ slider('#filter', 'frequency');
 knob('#level', 'gain', { label: 'Level' });
 ```
 
-Running the script tells Euclip what exists. It draws a control for each parameter the
-script declares and a step grid for each sequence. From there the two halves stay out of
-each other's way: structure lives in the code, and values (slider positions, step
-patterns, per-step automation) live in the project. Moving a slider never rewrites your
-code, and editing the code never loses your slider positions. An edit rebuilds only that
-script, so the rest of the project keeps playing.
-
 You do not have to write code to use it. Adding a track or an effect from the menus is a
 code edit that Euclip makes for you, and the result is the same readable script.
 
 Around that core the app has:
 
-- step grids with pattern generators: Euclidean, binary, on/off and sieve patterns, with
-  rotate, reverse and invert
-- per-step lanes for changing a parameter on each step
+- step grids with pattern generators
+- automation lanes for changing a parameter on each step
 - a waveform editor with slicing, and a synth editor with a keyboard and scope
 - a signal-chain view of each track that edits the script
 - a sound browser, a script reference, and a phone layout

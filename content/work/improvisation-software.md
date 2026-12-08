@@ -1,6 +1,6 @@
 ---
 title: Improvisation Software
-description: A listening instrument for cello in Max/MSP that reads onsets, notes, gestures and phrases and turns them into control of a corpus sampler.
+description: Realtime improvisation accompaniment systems built in MaxMSP
 kicker: Performance system
 year: "2014–2026"
 date: 2026-11-21
@@ -15,14 +15,14 @@ links:
 
 <!-- TODO(james): hero image of the current system. Suggested: the gesture-phrase-voice main patch in performance, with the gesture and layer readouts visible. Save as content/media/work/improvisation-software/gesture-phrase-voice.png and add a `hero:` block (src, alt, caption) to the frontmatter. -->
 
-For more than ten years I have been building software that listens to the cello and
-plays back. The cello is its only controller. I have rebuilt it from the ground up many
-times, and each version has been an attempt at the same problem: how to model live
-acoustic playing closely enough that it becomes a maximally expressive way to control a
-computer music system.
+My practice as an improvisor draws on 10+ years of research and exploration of machine listening and corpus-based audio sampling. I was first exposed to these techniques at (MTF Labs 2014)[https://www.youtube.com/watch?v=PfRwfZ-8WcY] in Boston where Norbert Schnell presented MUBU for Max. I was captivated by the potential of descriptor-driven granular and concatenative synthesis and have been iterating on these concepts ever since.
 
-The current version is called *gesture-phrase-voice*. It is a Max/MSP project built on
-Rodrigo Constanzo's [Data Knot](https://github.com/rconstanzo/data-knot) and my own pitch
+In 2022 I discovered Rodrigo Constanzo's fantastic library Data Knot (then sp-tools), built on the equally fantastic Flucoma library. These projects significantly advanced this field of research and solved many of the problems that I struggled with in my realtime systems. My work today relies heavily on their efforts.
+
+The vision of this work is to model acoustic instrumental performance closely enough that it becomes a maximally expressive way to control a computer music system.
+
+The latest version is called *gesture-phrase-voice*. It is a Max/MSP project built on
+[Data Knot](https://github.com/rconstanzo/data-knot) and my own pitch
 detector, [Fidddle](/work/fidddle/).
 
 ## Two ways of hearing

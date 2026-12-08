@@ -44,16 +44,22 @@ export class Sheet {
 
   // --i is the mark's horizontal position 0..1; CSS turns it into a delay so
   // a drawing is inked left to right, the way it would be read.
-  _put(tag, attrs, cls, x, ev) {
+  _put(tag, attrs, cls, x, ev, mod = '') {
     const i = Math.max(0, Math.min(1, x / this.w)).toFixed(2);
     this.out.push(
       `<${tag} class="${cls}${ev ? ' ev' : ''}" ${attrs} style="--i:${i}"` +
-        `${ev ? ` data-x="${Math.round(x)}"` : ''}/>`
+        `${ev ? ` data-x="${Math.round(x)}"` : ''}${mod}/>`
     );
   }
 
-  stroke(d, cls = '', x = 0) {
-    this._put('path', `pathLength="1" d="${d}"`, `s ${cls}`, x);
+  // `mod` tags a stroke as a modulation source for the sounded score
+  // (sound.js): its kind and the numbers needed to read it at a given x.
+  stroke(d, cls = '', x = 0, mod = '') {
+    this._put('path', `pathLength="1" d="${d}"`, `s ${cls}`, x, false, mod);
+  }
+
+  _mod(kind, ...nums) {
+    return ` data-m="${kind}" data-p="${nums.map(n).join(' ')}"`;
   }
 
   // A ruled line: slow wander plus a little tremor, and a slight slope error.
@@ -82,15 +88,18 @@ export class Sheet {
     return through(pts);
   }
 
-  line(x1, y1, x2, y2, cls = '', amp = 1) {
-    this.stroke(this.wobble(x1, y1, x2, y2, amp), cls, Math.min(x1, x2));
+  line(x1, y1, x2, y2, cls = '', amp = 1, glide = false) {
+    this.stroke(this.wobble(x1, y1, x2, y2, amp), cls, Math.min(x1, x2),
+      glide ? this._mod('glide', x1, y1, x2, y2) : '');
   }
 
   // French curve: one cubic sweep. Clean, because the tool is.
   sweep(x1, y1, c1x, c1y, c2x, c2y, x2, y2, cls = 'fine') {
     const d = `M${n(x1)} ${n(y1)}C${n(c1x)} ${n(c1y)} ${n(c2x)} ${n(c2y)} ${n(x2)} ${n(y2)}`;
-    if (cls.includes('dash')) this._put('path', `d="${d}"`, `f ${cls}`, Math.min(x1, x2));
-    else this.stroke(d, cls, Math.min(x1, x2));
+    const dash = cls.includes('dash');
+    const mod = this._mod(dash ? 'trem' : 'sweep', x1, y1, c1x, c1y, c2x, c2y, x2, y2);
+    if (dash) this._put('path', `d="${d}"`, `f ${cls}`, Math.min(x1, x2), false, mod);
+    else this.stroke(d, cls, Math.min(x1, x2), mod);
   }
 
   dot(x, y, radius = 2.4, cls = '', ev = true) {
@@ -129,7 +138,8 @@ export class Sheet {
     this.stroke(
       `M${n(x + o())} ${n(y + 5)}L${n(x)} ${n(y + o())}L${n(x + w)} ${n(y + o())}L${n(x + w + o())} ${n(y + 5)}`,
       cls,
-      x
+      x,
+      this._mod('span', x, x + w)
     );
   }
 
@@ -154,7 +164,8 @@ export class Sheet {
   }
 
   hairpin(x, y, w, open = 6, cls = 'fine ink') {
-    this.stroke(`M${n(x + w)} ${n(y - open)}L${n(x)} ${n(y)}L${n(x + w)} ${n(y + open)}`, cls, x);
+    this.stroke(`M${n(x + w)} ${n(y - open)}L${n(x)} ${n(y)}L${n(x + w)} ${n(y + open)}`, cls, x,
+      this._mod('hair', x, x + w));
   }
 
   // A scatter of points: dense at the centre, thinning outward.
