@@ -1,0 +1,224 @@
+/* Reset, the paper, and bare-element typography. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 2rem;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font: 400 var(--text) / var(--lh) var(--serif);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+
+  /* The paper: grain, then graph ruling — eight to the square, five squares
+     to the heavy line. Faint enough to sit under text without touching its
+     contrast; it reads in the margins. */
+  background-color: var(--paper);
+  background-image:
+    var(--grain),
+    linear-gradient(var(--grid-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-2) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 160px 160px, 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  background-position: 0 0, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+}
+
+main {
+  flex: 1;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote, pre, table, hr {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p, li, dd, figcaption {
+  text-wrap: pretty;
+}
+
+ul[class], ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+img, svg, video, iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img, video {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--spot);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+a:hover {
+  color: var(--spot);
+}
+
+b, strong {
+  font-weight: 700;
+}
+
+abbr[title] {
+  text-decoration: underline dotted var(--ink-2);
+  cursor: help;
+}
+
+sup, sub {
+  font-family: var(--sans);
+  font-size: 0.68em;
+  line-height: 0;
+}
+
+::selection {
+  background: var(--spot);
+  color: var(--paper);
+}
+
+/* Focus: a drawn box in the second plate, square-cornered, always visible. */
+:focus-visible {
+  outline: 2px solid var(--spot);
+  outline-offset: 3px;
+  border-radius: 0;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Buttons and inputs, should a page carry them: ruled boxes, never pills. */
+button,
+input,
+select,
+textarea {
+  font: 500 var(--small) / 1.2 var(--sans);
+  color: var(--ink);
+  border-radius: 0;
+}
+
+button,
+.button {
+  appearance: none;
+  display: inline-block;
+  padding: 0.7em 1.1em 0.62em;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font: 500 var(--tiny) / 1.2 var(--sans);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+button:hover,
+.button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Shared label voice: tracked Futura caps. */
+.kicker {
+  font: 500 var(--tiny) / 1.3 var(--sans);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--spot);
+}
+
+/* A rubber stamp, slightly off square. */
+.badge {
+  display: inline-block;
+  padding: 0.28em 0.5em 0.2em 0.6em;
+  border: 1.5px solid var(--spot);
+  color: var(--spot);
+  font: 600 0.625rem / 1 var(--sans);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--margin);
+  top: 0;
+  z-index: 10;
+  padding: 0.8em 1.2em;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 var(--tiny) / 1 var(--sans);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: none;
+  color: var(--paper);
+  outline-offset: -5px;
+  outline-color: var(--paper);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,169 @@
+/* On paper, at last. Black ink on whatever stock the reader has. */
+
+@media print {
+  :root {
+    --paper: #fff;
+    --paper-2: #fff;
+    --ink: #000;
+    --ink-2: #333;
+    --spot: #000;
+    --pen: #000;
+    --hair: #0008;
+    --text: 10.5pt;
+    --margin: 0px;
+    --page: none;
+  }
+
+  @page {
+    margin: 18mm 16mm 20mm;
+  }
+
+  html,
+  body {
+    background: none !important;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
+  }
+
+  .skip-link,
+  .masthead__nav,
+  .ornament,
+  .score,
+  .article__pager,
+  .bulletin__more,
+  .colophon__links,
+  .media-embed__button,
+  media-embed iframe,
+  .prose iframe {
+    display: none !important;
+  }
+
+  .masthead {
+    display: block;
+    padding-top: 0;
+  }
+
+  .masthead__title {
+    font-size: 18pt;
+  }
+
+  .masthead__dateline {
+    margin: 4pt 0 0;
+    padding: 4pt 0;
+    min-height: 0;
+    border-top-width: 2pt;
+  }
+
+  main {
+    padding-block: 14pt 0;
+  }
+
+  .article,
+  .article__head,
+  .article > .article__body,
+  .lede {
+    display: block;
+  }
+
+  .article__head > * + *,
+  .article > * + * {
+    margin-top: 12pt;
+  }
+
+  .article__title,
+  .lede__title {
+    font-size: 26pt;
+  }
+
+  .article__body,
+  .lede__body,
+  .article__deck {
+    max-width: none;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+  }
+
+  p, li, blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+
+  figure,
+  pre,
+  table,
+  media-embed,
+  .index__item,
+  .schedule__item,
+  .card {
+    break-inside: avoid;
+  }
+
+  .prose pre {
+    white-space: pre-wrap;
+    border: 0.5pt solid #000;
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* print the address a link points to */
+  .prose a[href^="http"]::after,
+  .article__links a[href^="http"]::after,
+  media-embed > a::after {
+    content: " (" attr(href) ")";
+    font: 400 0.8em var(--sans);
+    word-break: break-all;
+  }
+
+  media-embed {
+    border: 0.5pt solid #000;
+  }
+
+  media-embed > .media-embed__link,
+  media-embed[data-state] > .media-embed__link {
+    display: block;
+    min-height: 0;
+    padding: 6pt 8pt;
+    border: 0;
+  }
+
+  media-embed > .media-embed__link::before {
+    display: none !important;
+  }
+
+  .bulletin {
+    outline: 0;
+    margin-inline: 0;
+  }
+
+  .bulletin > .section__title {
+    background: none;
+    color: #000;
+    border-bottom: 0.5pt solid #000;
+  }
+
+  .colophon {
+    display: block;
+    margin-top: 18pt;
+    padding: 6pt 0 0;
+    border-top: 0.5pt solid #000;
+  }
+
+  .colophon::before {
+    display: none;
+  }
+
+  .colophon__note {
+    text-align: left;
+  }
+}

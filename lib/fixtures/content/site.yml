@@ -1,0 +1,18 @@
+# Fixture site used by lib/*.test.js. Not real content.
+title: Test Person
+tagline: Fixture maker
+description: A fixture site that exercises every collection and Markdown feature.
+url: https://example.test
+language: en
+author: Test Person
+location: Nowhere
+nav:
+  - { label: Work, href: /work/ }
+  - { label: Music, href: /music/ }
+  - { label: Live, href: /live/ }
+  - { label: About, href: /about/ }
+  - { label: Residency, href: /residency/ }
+social:
+  - { label: Code, href: "https://example.com/code" }
+contact: { label: "", href: "" }
+colophon: Fixture colophon.

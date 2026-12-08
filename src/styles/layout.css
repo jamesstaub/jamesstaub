@@ -1,0 +1,416 @@
+/* The page frame: masthead, the twelve-column sheet, colophon. */
+
+.masthead,
+main,
+.colophon {
+  width: min(100% - var(--margin) * 2, var(--page));
+  margin-inline: auto;
+}
+
+/* ---------- Masthead ----------
+   The name stands at the head of a manuscript system that runs out to the
+   right margin; beneath it a ruled strip carries the dateline and contents. */
+
+.masthead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "title orn"
+    "date  nav";
+  column-gap: var(--gutter);
+  align-items: center;
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.masthead__title {
+  grid-area: title;
+  padding-block: 0.1em 0.18em;
+  font: 500 clamp(1.75rem, 1.1rem + 3.4vw, 3.5rem) / 1 var(--sans);
+  letter-spacing: 0.16em;
+  margin-right: -0.16em;       /* trailing track */
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.masthead__title:hover {
+  color: var(--ink);
+}
+
+.masthead > .ornament {
+  grid-area: orn;
+}
+
+.masthead__dateline,
+.masthead__nav {
+  align-self: stretch;
+  border-top: var(--rule-heavy) solid var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
+  margin-top: clamp(0.5rem, 1.2vw, 0.9rem);
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.masthead__dateline {
+  grid-area: date;
+  margin-right: calc(var(--gutter) * -1);   /* the rules run unbroken under the gutter */
+  padding-right: var(--gutter);
+  font: 400 var(--tiny) / 1.3 var(--sans);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.masthead__nav {
+  grid-area: nav;
+  justify-content: flex-end;
+}
+
+.masthead__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 2.5vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.masthead__nav a {
+  position: relative;
+  display: block;
+  padding: 0.95em 0 0.85em;
+  font: 500 var(--small) / 1 var(--sans);
+  letter-spacing: var(--track);
+  margin-right: calc(var(--track) * -1);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* the current section is marked with a notehead */
+.masthead__nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: -0.95em;
+  top: 50%;
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: -0.29em;
+  border-radius: 50%;
+  background: var(--spot);
+}
+
+.masthead__nav a:hover {
+  color: var(--spot);
+}
+
+/* Below 62rem the dateline and contents are separate strips; below 40rem the
+   staff drops under the name as well. */
+@media (max-width: 61.99rem) {
+  .masthead {
+    grid-template-areas:
+      "title orn"
+      "date  date"
+      "nav   nav";
+  }
+
+  .masthead__dateline {
+    margin-right: 0;
+    padding-right: 0;
+    border-bottom: 0;
+    min-height: 0;
+    padding-block: 0.7rem 0;
+  }
+
+  .masthead__nav {
+    margin-top: 0;
+    border-top: 0;
+    justify-content: flex-start;
+  }
+
+  .masthead__nav ul {
+    gap: 0 1.5rem;
+  }
+
+  .masthead__nav li:first-child a[aria-current] {
+    padding-left: 0.95em;
+  }
+
+  .masthead__nav li:first-child a[aria-current]::before {
+    left: 0;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .masthead {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "orn" "date" "nav";
+  }
+}
+
+/* ---------- Main ---------- */
+
+main {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
+}
+
+main > * + * {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* A department: heavy rule, tracked head, hairline. */
+.section__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.8rem 0.7rem;
+  border-top: var(--rule-heavy) solid var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
+  font: 500 var(--small) / 1.2 var(--sans);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+.section__title a {
+  text-decoration: none;
+}
+
+.section__empty {
+  max-width: var(--measure);
+  padding-block: var(--line);
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+/* Intro copy on an index page */
+main > .prose {
+  max-width: var(--measure);
+}
+
+/* ---------- Article ----------
+   Twelve columns. The title runs wide; the particulars (dl) hang in the left
+   margin beside the deck; copy sits on columns 4–9 and plates may run out to
+   the right margin. Below 62rem it is a single column.
+
+   header.article__head also stands alone at the top of index pages, so it
+   carries its own copy of the twelve columns rather than a subgrid. */
+
+.article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.article > * {
+  min-width: 0;
+}
+
+.article__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1rem;
+  padding-top: 0.9rem;
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.article__head .kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.article__title {
+  font: 600 var(--title) / 0.98 var(--sans);
+  letter-spacing: -0.012em;
+  margin-left: -0.04em;        /* optical: bring the first stem to the rule */
+  padding-bottom: 0.04em;
+}
+
+.article__deck {
+  max-width: 36rem;
+  font-size: var(--deck);
+  font-style: italic;
+  line-height: 1.32;
+}
+
+.article__meta {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  max-width: 36rem;
+  padding-top: 0.75rem;
+  border-top: var(--rule) solid var(--ink);
+  font: 400 var(--small) / 1.4 var(--sans);
+}
+
+.article__meta > div {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.article__meta dt {
+  font-size: var(--tiny);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.article__meta dd {
+  font-weight: 500;
+}
+
+.article__hero img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: var(--rule) solid var(--ink);
+}
+
+.article__hero figcaption {
+  margin-top: 0.6rem;
+  font: 400 var(--small) / 1.4 var(--sans);
+  color: var(--ink-2);
+}
+
+.article__body {
+  max-width: var(--measure);
+}
+
+@media (min-width: 62rem) {
+  .article,
+  .article__head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .article > *,
+  .article__head > * {
+    grid-column: 1 / -1;
+  }
+
+  .article__head > .article__title {
+    grid-column: 1 / span 11;
+  }
+
+  .article__head > .article__deck {
+    grid-column: 4 / span 7;
+    max-width: none;
+    margin-top: 0.5rem;
+  }
+
+  /* an index page has no particulars; its deck starts at the margin */
+  main > .article__head > .article__deck {
+    grid-column: 1 / span 8;
+  }
+
+  /* the particulars hang in the margin, level with the deck */
+  .article__head > .article__deck + .article__meta {
+    grid-column: 1 / span 3;
+    align-self: start;
+    max-width: none;
+    margin-top: 0.5rem;
+    margin-right: 0.5rem;
+  }
+
+  .article__head {
+    grid-auto-flow: dense;     /* lets the dl take the empty columns beside the deck */
+  }
+
+  .article > :is(.article__hero, .ornament, .article__foot) {
+    grid-column: 4 / -1;
+  }
+
+  .article > .article__body {
+    grid-column: 4 / -1;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-content: start;
+  }
+
+  .article > .article__body > * {
+    grid-column: 1 / span 6;
+  }
+
+  /* plates run out to the right margin */
+  .article > .article__body > :is(figure, .table-wrap, pre, media-embed, iframe, .wide) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Colophon ---------- */
+
+.colophon {
+  display: grid;
+  gap: 1rem var(--gutter);
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.colophon__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(1rem, 2.5vw, 2.25rem);
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.colophon__links a {
+  display: block;
+  padding-block: 0.8em;
+  font: 500 var(--small) / 1 var(--sans);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.colophon__note {
+  max-width: var(--measure);
+  font-size: var(--small);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+@media (min-width: 48rem) {
+  .colophon {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    align-items: start;
+  }
+
+  .colophon > .ornament,
+  .colophon__links {
+    grid-column: 1 / -1;
+  }
+
+  .colophon__links {
+    grid-column: 1;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .colophon__note {
+    grid-column: 2;
+    padding-top: 0.55rem;
+    text-align: right;
+  }
+
+  .colophon::before {
+    content: "";
+    grid-column: 1 / -1;
+    border-top: var(--rule-heavy) solid var(--ink);
+  }
+
+}
+
+.colophon > .ornament {
+  order: -1;
+}

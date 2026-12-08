@@ -1,0 +1,66 @@
+/* Tokens. Three inks on one paper:
+     ink   the black plate   — text, rules
+     spot  the second plate  — vermilion; kickers, numerals, marks of emphasis
+     pen   the composer's hand — blue-black drafting ink; the drawn layer and the graph grid
+   The night edition is a blueprint: cream line on blue-black stock, not an inversion. */
+
+:root {
+  color-scheme: light dark;
+
+  /* paper edition */
+  --paper: #f0e9d8;
+  --paper-2: #e6ddc7;          /* insets: code, table head, plates */
+  --ink: #1b1a17;
+  --ink-2: #4d483e;            /* secondary text, captions */
+  --spot: #b0301a;
+  --pen: #1f4a6b;
+  --hair: #1b1a1766;           /* hairline rules */
+  --grid: #1f4a6b0b;           /* graph paper, minor */
+  --grid-2: #1f4a6b1c;         /* graph paper, major */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .16 0 0 0 0 .1 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* type */
+  --sans: "Jost", "Jost Fallback", sans-serif;
+  --serif: "STIX Two Text", "STIX Fallback", "Times New Roman", Times, serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --text: clamp(1.0625rem, 0.99rem + 0.36vw, 1.1875rem);   /* 17 → 19px */
+  --small: 0.8125rem;                                      /* labels, captions */
+  --tiny: 0.6875rem;                                       /* tracked caps */
+  --deck: clamp(1.25rem, 1.12rem + 0.62vw, 1.5625rem);
+  --head: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --title: clamp(2.25rem, 1.3rem + 4.6vw, 4.75rem);
+  --lh: 1.5;
+  --track: 0.14em;             /* uppercase labels */
+  --track-wide: 0.22em;
+
+  /* measure and grid */
+  --page: 76rem;
+  --margin: clamp(1rem, 4.5vw, 3.5rem);
+  --gutter: clamp(1rem, 2.4vw, 2rem);
+  --measure: 34rem;
+  --line: calc(var(--text) * var(--lh));   /* one line of copy: the vertical unit */
+
+  /* rules */
+  --rule-heavy: 4px;
+  --rule: 1px;
+
+  /* motion */
+  --ease: cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* night edition */
+    --paper: #111822;
+    --paper-2: #1a2431;
+    --ink: #ebe4d2;
+    --ink-2: #aeab9c;
+    --spot: #f47f58;
+    --pen: #8cb8dc;
+    --hair: #ebe4d255;
+    --grid: #8cb8dc0a;
+    --grid-2: #8cb8dc17;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .8 0 0 0 0 1 .4 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}

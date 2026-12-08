@@ -1,0 +1,29 @@
+# Site-wide settings. Read by the build; edited by the editorial agent.
+title: James Staub
+tagline: Composer, cellist and audio software developer
+description: >-
+  James Staub is a composer, cellist and audio developer in Portland, Oregon, building
+  instruments and listening software for improvised music.
+url: https://jamesstaub.com
+language: en
+author: James Staub
+location: Portland, Oregon
+
+nav:
+  - { label: Work, href: /work/ }
+  - { label: Music, href: /music/ }
+  - { label: Live, href: /live/ }
+  - { label: About, href: /about/ }
+
+# Printed in the colophon and on the About page; also used for JSON-LD `sameAs`.
+social:
+  - { label: GitHub, href: "https://github.com/jamesstaub" }
+  - { label: Bandcamp, href: "https://muddywires.bandcamp.com" }
+  - { label: SoundCloud, href: "https://soundcloud.com/jamesstaub" }
+
+
+contact:
+  label: "insta"
+  href: "https://www.instagram.com/j_a_m_e_s__a__s_t_a_u_b/"
+
+colophon: cheers!
