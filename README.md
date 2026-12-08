@@ -1,4 +1,10 @@
-# jamesstaub.com
+Software developer specializing in music technology and web application development.
+
+[jamesstaub.com](https://jamesstaub.com)
+
+---
+
+## About this repository
 
 Portfolio of James Staub. A static site: Markdown in `content/` is baked into plain HTML
 in `dist/` by `node build.js` and deployed to GitHub Pages by `.github/workflows/main.yml`.
